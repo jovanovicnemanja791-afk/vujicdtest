@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="_ds/modernist-dd949104-70d6-41c0-bfdd-7dabdc8d386d/styles.css">
+  <script src="_ds/modernist-dd949104-70d6-41c0-bfdd-7dabdc8d386d/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); text-wrap: pretty; }
+    :root {
+      --color-bg: #f4f1ec;
+      --color-accent: #a8432a;
+      --color-accent-500: #a8432a;
+      --color-accent-600: #94381f;
+      --color-accent-700: #7e3019;
+      --color-accent-2-500: #a8432a;
+      --color-accent-2-700: #7e3019;
+      --color-divider: #2a2320;
+    }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent); }
+    ::selection { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+    body { overflow-x: hidden; }
+    @media (max-width: 768px) {
+      nav.nav { flex-wrap: wrap; gap: 10px 14px; }
+      .vd-cat { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</helmet>
+
+<nav class="nav" style="position:sticky;top:0;z-index:50;background:var(--color-bg);padding-inline:clamp(20px,5vw,72px)">
+  <a href="index.html" class="nav-brand" style="display:inline-flex;align-items:center;gap:12px;letter-spacing:-0.01em;color:var(--color-text);text-decoration:none">
+    <img src="assets/logo.webp" alt="VUJIĆ DEKOR 9 logo" style="height:40px;width:40px;object-fit:cover;border:2px solid var(--color-divider);display:block">
+    VUJIĆ DEKOR 9
+  </a>
+  <a href="index.html" style="white-space:nowrap">← Nazad na sajt</a>
+  <a href="index.html#ponuda" class="btn btn-primary" style="text-decoration:none">Zatraži cenu</a>
+</nav>
+
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">
+
+  <section style="padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,56px)">
+    <span class="kicker" style="display:block;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 20px">Katalog · Specifikacije i cene</span>
+    <h1 style="font-family:var(--font-heading);font-weight:900;font-size:clamp(36px,5.6vw,76px);line-height:1.02;letter-spacing:-0.025em;margin:0 0 0 -0.03em">Katalog proizvoda</h1>
+    <p style="font-size:clamp(16px,1.4vw,19px);line-height:1.65;max-width:56ch;margin:28px 0 0;color:color-mix(in srgb, var(--color-text) 82%, transparent)">
+      Pregled modela dekorativne opeke sa dimenzijama, utroškom i cenama. Podaci se dopunjuju — za tačnu ponudu za vaš prostor pošaljite upit.
+    </p>
+  </section>
+
+  <hr style="height:2px;border:0;margin:0;background:var(--color-divider)">
+
+  <section style="padding:clamp(48px,7vw,88px) 0">
+    <div class="vd-cat" style="display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--color-divider)">
+      <sc-for list="{{ items }}" as="p" hint-placeholder-count="4">
+        <article style="background:var(--color-bg);display:flex;flex-direction:column">
+          <div class="grayscale">
+            <image-slot id="{{ p.id }}" shape="rect" fit="cover" placeholder="{{ p.slot }}" style="width:100%;aspect-ratio:4/3;display:block"></image-slot>
+          </div>
+          <div style="padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+              <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(21px,2vw,28px);line-height:1.12;letter-spacing:-0.01em;margin:0">{{ p.title }}</h2>
+              <span class="tag tag-outline" style="flex:none">{{ p.tag }}</span>
+            </div>
+            <p style="font-size:15px;line-height:1.6;margin:0;color:color-mix(in srgb, var(--color-text) 76%, transparent)">{{ p.body }}</p>
+            <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:14.5px;border-top:2px solid var(--color-divider);padding-top:18px">
+              <dt style="font-weight:700;color:color-mix(in srgb, var(--color-text) 60%, transparent)">Dimenzije</dt><dd style="margin:0">{{ p.dim }}</dd>
+              <dt style="font-weight:700;color:color-mix(in srgb, var(--color-text) 60%, transparent)">Utrošak</dt><dd style="margin:0">{{ p.util }}</dd>
+              <dt style="font-weight:700;color:color-mix(in srgb, var(--color-text) 60%, transparent)">Cena</dt><dd style="margin:0;font-family:var(--font-heading);font-weight:800;color:var(--color-accent)">{{ p.price }}</dd>
+            </dl>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <p style="font-size:14px;line-height:1.6;margin:28px 0 0;color:color-mix(in srgb, var(--color-text) 62%, transparent)">Cene su okvirne i biće dopunjene. Ugradnja se obračunava zasebno, po m².</p>
+  </section>
+
+</div>
+
+<section style="background:var(--color-accent);color:var(--color-bg)">
+  <div style="max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(20px,5vw,72px);display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:center">
+    <h2 style="font-family:var(--font-heading);font-weight:900;font-size:clamp(26px,3.4vw,44px);line-height:1.06;letter-spacing:-0.02em;margin:0;max-width:20ch">Treba vam cena za konkretan prostor?</h2>
+    <a href="index.html#ponuda" class="btn" style="background:var(--color-bg);color:var(--color-accent);border-color:var(--color-bg);text-decoration:none;padding:20px 40px;font-size:18px">Zatraži ponudu</a>
+  </div>
+</section>
+
+<footer style="border-top:2px solid var(--color-divider)">
+  <div style="max-width:1200px;margin:0 auto;padding:clamp(28px,4vw,48px) clamp(20px,5vw,72px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline">
+    <span style="display:inline-flex;align-items:center;gap:12px;font-family:var(--font-heading);font-weight:900;letter-spacing:-0.01em;font-size:18px">
+      <img src="assets/logo.webp" alt="VUJIĆ DEKOR 9 logo" style="height:40px;width:40px;object-fit:cover;border:2px solid var(--color-divider);display:block">
+      VUJIĆ DEKOR 9
+    </span>
+    <span style="font-size:13px;color:color-mix(in srgb, var(--color-text) 60%, transparent)">Dekorativna opeka · Proizvodnja i ugradnja · Mionica</span>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      items: [
+        { id: "kat-1", slot: "Foto — Rustik crvena", tag: "Enterijer / Fasada", title: "Rustik crvena", body: "Klasična topla cigla sa izraženom teksturom. Za dnevne prostore, kamine i fasade.", dim: "—", util: "— kom/m²", price: "cena na upit" },
+        { id: "kat-2", slot: "Foto — Antik bela", tag: "Enterijer", title: "Antik bela", body: "Svetla, mekana nijansa koja prostor čini vazdušastim. Idealna za kuhinje i dnevne sobe.", dim: "—", util: "— kom/m²", price: "cena na upit" },
+        { id: "kat-3", slot: "Foto — Loft siva", tag: "Enterijer / Fasada", title: "Loft siva", body: "Industrijski, moderan ton. Odlična za loft enterijere i savremene fasade.", dim: "—", util: "— kom/m²", price: "cena na upit" },
+        { id: "kat-4", slot: "Foto — Ugaoni elementi", tag: "Detalji", title: "Ugaoni elementi", body: "Ćoškaste ciglice za ivice i otvore — zid izgleda kao pun, bez vidljivog spoja.", dim: "—", util: "— kom/m", price: "cena na upit" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
